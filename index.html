@@ -199,7 +199,6 @@ function countWords(text) {
 }
 
 paragraph.addEventListener("input", function() {
-
     const count = countWords(paragraph.value);
 
     wordCount.textContent = count + " / 15 words";
@@ -215,20 +214,54 @@ paragraph.addEventListener("input", function() {
     }
 });
 
-form.addEventListener("submit", function(event) {
-
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const count = countWords(paragraph.value);
+    const name = document.getElementById("name").value.trim();
+    const text = paragraph.value.trim();
+    const count = countWords(text);
 
-    if (count > 15 || count === 0) {
-        message.textContent =
-            "Please use between 1 and 15 words.";
+    if (!name || count < 1 || count > 15) {
+        message.textContent = "Please enter your name and use 1–15 words.";
         return;
     }
 
-    message.textContent =
-        "Your paragraph is ready to submit!";
+    submitBtn.disabled = true;
+    message.textContent = "Sending...";
+    message.style.color = "#38bdf8";
+
+    try {
+        const response = await fetch("/api/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                paragraph: text
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Submission failed");
+        }
+
+        message.textContent = "Submitted successfully!";
+        message.style.color = "#4ade80";
+
+        form.reset();
+        wordCount.textContent = "0 / 15 words";
+        status.textContent = "Ready";
+        status.style.color = "#4ade80";
+
+    } catch (error) {
+        message.textContent = "Submission failed. Please try again.";
+        message.style.color = "#f87171";
+    } finally {
+        submitBtn.disabled = false;
+    }
 });
 </script>
 
