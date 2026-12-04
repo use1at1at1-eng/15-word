@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 Words Challenge</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+main {
+    background: #151f32;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #26334a;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    margin-bottom: 22px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #38bdf8;
+}
+
+textarea {
+    height: 125px;
+    resize: vertical;
+}
+
+.counter {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #38bdf8;
+    color: #082032;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>15 Words.</h1>
+    <p>Make every word count.</p>
+</header>
+
+<main>
+    <h2>Tell us something.</h2>
+
+    <p class="description">
+        You have only 15 words. Make them meaningful.
+    </p>
+
+    <form id="challengeForm">
+
+        <label for="name">Your name</label>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label for="paragraph">Your paragraph</label>
+        <textarea
+            id="paragraph"
+            placeholder="Start writing your 15 words..."
+            required
+        ></textarea>
+
+        <div class="counter">
+            <span id="wordCount">0 / 15 words</span>
+            <span id="status">Ready</span>
+        </div>
+
+        <button type="submit" id="submitBtn">
+            Submit your words
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+</main>
+
+<footer>
+    Every word matters.
+</footer>
+
+</div>
+
+<script>
+const paragraph = document.getElementById("paragraph");
+const wordCount = document.getElementById("wordCount");
+const status = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+const form = document.getElementById("challengeForm");
+const message = document.getElementById("message");
+
+function countWords(text) {
+    const trimmed = text.trim();
+
+    if (trimmed === "") return 0;
+
+    return trimmed.split(/\s+/).length;
+}
+
+paragraph.addEventListener("input", function() {
+
+    const count = countWords(paragraph.value);
+
+    wordCount.textContent = count + " / 15 words";
+
+    if (count > 15) {
+        status.textContent = "Too many!";
+        status.style.color = "#f87171";
+        submitBtn.disabled = true;
+    } else {
+        status.textContent = "Ready";
+        status.style.color = "#4ade80";
+        submitBtn.disabled = false;
+    }
+});
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const count = countWords(paragraph.value);
+
+    if (count > 15 || count === 0) {
+        message.textContent =
+            "Please use between 1 and 15 words.";
+        return;
+    }
+
+    message.textContent =
+        "Your paragraph is ready to submit!";
+});
+</script>
+
+</body>
+</html>
